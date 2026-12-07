@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EtaEarth icon options</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/etaearth-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .icon-options { padding-block: clamp(2rem, 6vw, 4.5rem); text-align: start; }
+    .back-link { font-size: .875rem; }
+    h1 { margin-block: .55rem 1.65rem; font: 700 clamp(1.65rem, 4vw, 2.45rem)/1.15 var(--brand); letter-spacing: -.045em; }
+    .option-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.65rem, 2vw, 1.25rem); }
+    .icon-option { border: 1px solid var(--line); border-radius: .55rem; overflow: hidden; }
+    .icon-display { display: grid; place-items: center; min-height: clamp(7rem, 14vw, 10rem); background: linear-gradient(140deg, #f8f4fd, #f1f5ff); }
+    .icon-display .orbit-mark { transform: scale(2.75); }
+    .icon-display :is(.candidate-mark, .eta-mark) { font-size: 3.7rem; }
+    .option-caption { padding: .85rem clamp(.55rem, 1.7vw, 1rem) 1rem; border-top: 1px solid var(--line); }
+    .option-caption h2 { font: 700 .92rem/1.3 var(--brand); letter-spacing: -.02em; }
+    .option-caption .brand { margin-top: .7rem; }
+    .candidate-mark { position: relative; display: block; flex: none; width: 1em; height: 1em; font-size: 1.35rem; }
+    .candidate-mark::before, .candidate-mark::after, .candidate-mark > span { position: absolute; }
+
+    .orbit-mark { position: relative; width: 1.35rem; aspect-ratio: 1; flex: none; border: 1px solid var(--accent); border-radius: 50%; }
+    .orbit-mark::before { content: ""; position: absolute; inset: 5px -4px; border: 1px solid var(--blue); border-radius: 50%; transform: rotate(-40deg); }
+    .orbit-mark::after { content: ""; position: absolute; width: .2rem; aspect-ratio: 1; top: 0; right: 1px; border-radius: 50%; background: var(--blue); }
+
+    .globe-mark::before {
+      content: ""; inset: .12em .16em .16em .12em; border: .055em solid var(--accent); border-radius: 50%;
+      background: radial-gradient(circle at 32% 26%, #f9f5ff, #e4ebff);
+    }
+    .globe-meridian { inset: .13em .35em .17em .31em; border: .04em solid #8062af; border-radius: 50%; transform: rotate(25deg); }
+    .globe-orbit { inset: .34em .02em .26em .01em; border: .065em solid var(--blue); border-top-color: transparent; border-radius: 50%; transform: rotate(-30deg); }
+    .globe-mark::after { content: ""; top: .09em; right: .07em; width: .17em; aspect-ratio: 1; border-radius: 50%; background: var(--blue); }
+
+    .spectral-mark > span {
+      left: .15em; width: .68em; height: .42em; border: .045em solid; border-radius: .075em;
+      transform: rotate(-29deg) skewX(29deg);
+    }
+    .spectral-mark > span:nth-child(1) { top: .46em; color: #4d66a1; background: #c4d3f4; }
+    .spectral-mark > span:nth-child(2) { top: .31em; color: #6654a4; background: #ddd5f8; }
+    .spectral-mark > span:nth-child(3) { top: .16em; color: #69429c; background: linear-gradient(130deg, #f3e4ff, #bfcdf1); }
+
+    @media (max-width: 860px) { .option-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main class="wrap icon-options">
+    <a class="back-link" href="index.html">← EtaEarth home</a>
+    <h1>EtaEarth icon options</h1>
+    <div class="option-grid">
+      <figure class="icon-option">
+        <div class="icon-display" aria-hidden="true"><span class="orbit-mark"></span></div>
+        <figcaption class="option-caption">
+          <h2>Original orbit</h2>
+          <span class="brand"><span class="orbit-mark" aria-hidden="true"></span><span class="brand-name">EtaEarth</span></span>
+        </figcaption>
+      </figure>
+      <figure class="icon-option">
+        <div class="icon-display" aria-hidden="true"><span class="candidate-mark globe-mark"><span class="globe-meridian"></span><span class="globe-orbit"></span></span></div>
+        <figcaption class="option-caption">
+          <h2>Globe and satellite</h2>
+          <span class="brand"><span class="candidate-mark globe-mark" aria-hidden="true"><span class="globe-meridian"></span><span class="globe-orbit"></span></span><span class="brand-name">EtaEarth</span></span>
+        </figcaption>
+      </figure>
+      <figure class="icon-option">
+        <div class="icon-display" aria-hidden="true"><span class="candidate-mark spectral-mark"><span></span><span></span><span></span></span></div>
+        <figcaption class="option-caption">
+          <h2>Spectral layers</h2>
+          <span class="brand"><span class="candidate-mark spectral-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">EtaEarth</span></span>
+        </figcaption>
+      </figure>
+      <figure class="icon-option">
+        <div class="icon-display" aria-hidden="true"><span class="eta-mark"><span class="eta-letter">η</span></span></div>
+        <figcaption class="option-caption">
+          <h2>Eta orbit</h2>
+          <span class="brand"><span class="eta-mark" aria-hidden="true"><span class="eta-letter">η</span></span><span class="brand-name">EtaEarth</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

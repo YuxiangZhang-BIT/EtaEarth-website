@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9fd">
+  <meta name="description" content="EtaEarth is an elastic-depth Earth observation foundation model that learns from heterogeneous sensors with unified spatiotemporal latent prediction.">
+  <title>EtaEarth · An Elastic-Depth Earth Observation Foundation Model</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/etaearth-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="eta-mark" aria-hidden="true"><span class="eta-letter">η</span></span><span class="brand-name">EtaEarth</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#paper">Abstract</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#data">Pretraining data</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="top" aria-labelledby="hero-title">
+      <div class="wrap intro-layout">
+        <div class="intro-copy">
+          <h1 class="brand-name" id="hero-title">EtaEarth</h1>
+          <p class="paper-title">Elastic-Depth Multimodal Earth Observation Foundation Model with Unified Spatiotemporal Latent Prediction</p>
+          <p class="authors">
+            <a href="https://yuxiangzhang-bit.github.io/">Yuxiang Zhang</a>,
+            <a href="https://scholar.google.com/citations?user=cHwscjMAAAAJ&amp;hl=en">Wenyuan Li</a>,
+            <a href="https://scholar.google.com/citations?user=NGWhSDgAAAAJ&amp;hl=en">Han Ma</a>,
+            <a href="https://scholar.google.com/citations?user=rVlJU8YAAAAJ&amp;hl=en">Yichuan Ma</a>,
+            <a href="https://scholar.google.com/citations?user=utCt318AAAAJ&amp;hl=en">Mengmeng Zhang</a>,
+            <a href="https://scholar.google.com/citations?user=aM1sg40AAAAJ&amp;hl=en">Wei Li</a>,
+            <a href="https://scholar.google.com/citations?user=afgcFuMAAAAJ&amp;hl=en">Ran Tao</a>,
+            <a href="https://scholar.google.com/citations?user=q9X8uQ4AAAAJ&amp;hl=en">Shunlin Liang</a>
+          </p>
+          <p class="affiliations">The University of Hong Kong · Beijing Institute of Technology</p>
+
+          <nav class="resource-links" aria-label="EtaEarth resources">
+            <a href="#paper" aria-label="Paper abstract"><span class="paper-icon" aria-hidden="true"></span>Paper</a>
+            <a href="https://github.com/YuxiangZhang-BIT" aria-label="Yuxiang Zhang’s GitHub profile" title="Yuxiang Zhang’s GitHub profile"><img src="assets/github-icon.png" alt="" width="16" height="16">GitHub</a>
+            <a href="https://huggingface.co/YuxiangZhang-BIT" aria-label="Yuxiang Zhang’s Hugging Face profile" title="Yuxiang Zhang’s Hugging Face profile"><span class="hugging-face-icon" aria-hidden="true">🤗</span>Hugging Face</a>
+          </nav>
+
+          <div class="evaluation-overview">
+            <h2>Benchmark evaluation</h2>
+            <p>We evaluate EtaEarth against <strong>10 representative foundation models</strong> on <strong>30 downstream datasets</strong> and <strong>41 evaluation settings</strong> drawn from four benchmarks (<a href="https://github.com/ServiceNow/geo-bench">GEO-Bench</a>, <a href="https://github.com/VMarsocci/pangaea-bench">PANGAEA</a>, <a href="https://github.com/AABNassim/spectral_earth">SpectralEarth</a>, and <a href="https://github.com/YuxiangZhang-BIT/SpectralX">SpectralDG-bench</a>).</p>
+          </div>
+        </div>
+
+        <dl class="intro-metrics">
+          <div><dt>Pretraining image observations</dt><dd>70.9<span>M</span></dd></div>
+          <div><dt>Pretraining modalities</dt><dd>8</dd></div>
+          <div><dt>Downstream datasets</dt><dd>30</dd></div>
+          <div><dt>Fewer backbone parameters <small>vs. Layer-stacked architecture</small></dt><dd>54.9<span>%</span></dd></div>
+        </dl>
+
+        <figure class="intro-radar" aria-labelledby="radar-caption">
+          <img src="assets/task-radar.webp" alt="Radar chart comparing EtaEarth at one and three loop steps against ten foundation models across six task families." width="1550" height="1692">
+          <figcaption id="radar-caption"><a href="Figures/etaearth_task_radar.png">Downstream performance comparison</a><span>EtaEarth achieves comparable performance on most tasks with 1 or 3 loop steps, demonstrating flexibility in downstream computational depth.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="paper" aria-labelledby="abstract-title">
+      <div class="wrap">
+        <h2 id="abstract-title">Abstract</h2>
+        <div class="abstract-copy">
+          <p>Earth observation (EO) data vary in spatial resolution, spectral response, and temporal sampling. Existing foundation models struggle to accommodate diverse sensors while preserving fine-grained temporal information. Layer-stacked architectures tie computational depth to parameter count, fixed-depth pretraining limits downstream flexibility, and common self-supervised objectives provide little guidance for learning spatial organization and temporal evolution. EtaEarth is an elastic-depth multimodal EO foundation model that uses a sensor-adaptive tokenizer to map heterogeneous observations into a common feature space. A hierarchical encoder learns within-modality representations and cross-modal relationships while retaining temporal structure. The Elastic-Depth Layer-Looped Transformer refines representations by reusing layers, and its Loop-conditioned Residual Modulator and elastic-depth training support pretraining at multiple depths.</p>
+          <p>Unified Spatiotemporal Latent Prediction (UniSTLP) learns salient spatial structures and relationships between regions, and models temporal evolution by predicting future latent states from historical observations. Spectral and modality masking encourage the model to use complementary information across bands and sensors. Pretrained on over 70 million observations across eight modalities, EtaEarth was evaluated against 10 foundation models on 30 downstream datasets and 41 evaluation settings. It outperforms competing models on most tasks and delivers better performance than a layer-stacked architecture with over 50% fewer backbone parameters. EtaEarth also achieves comparable performance across downstream computational depths.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limitations" aria-labelledby="limitations-title">
+      <div class="wrap">
+        <h2 id="limitations-title">Limitations of existing approaches</h2>
+        <p class="section-intro">Existing Earth observation foundation models face three challenges in learning general-purpose representations from heterogeneous observations.</p>
+        <ol class="findings" type="a">
+          <li><strong>Sensor compatibility and fine-grained temporal modeling.</strong> Sensor-specific branches are tied to predefined sensors and bands. Some flexible adapters aggregate time series before modalities interact, limiting access to individual observations and relationships between sensors with different acquisition times.</li>
+          <li><strong>Parameter efficiency and depth flexibility.</strong> Stacking independently parameterized layers increases the parameter count with depth. Pretraining at a fixed depth provides limited support for using different computational depths in downstream tasks.</li>
+          <li><strong>Spatial organization and temporal evolution.</strong> Random masking gives little explicit guidance on which structures are salient in each modality or how semantic regions relate. Reconstructing masked time steps can rely on nearby observations and provides no explicit supervision for predicting future states from historical context.</li>
+        </ol>
+        <p class="section-intro">EtaEarth addresses these challenges with a sensor-adaptive tokenizer and a hierarchical encoder that preserves temporal structure, an elastic-depth layer-looped Transformer, and Unified Spatiotemporal Latent Prediction.</p>
+        <figure class="paper-figure">
+          <img src="assets/motivation.webp" alt="Paper motivation figure. Panels a through c illustrate limitations of existing Earth observation models. Panel d shows the EtaEarth architecture and its design responses." loading="lazy" decoding="async" width="2200" height="1439">
+          <figcaption><span>The motivation figure connects three limitations of existing approaches to the design of EtaEarth.</span><a class="original" href="Figures/motivation.png">Open full-size figure</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="data" aria-labelledby="data-title">
+      <div class="wrap">
+        <h2 id="data-title">Pretraining data</h2>
+        <p class="section-intro">EtaEarth was pretrained on <strong>70,855,392 image observations</strong> from <strong>1,377,594 regions of interest</strong> across eight modalities. The corpus includes high-resolution aerial, multispectral, SAR, and hyperspectral observations, with spatial resolutions from 0.2 to 30 m and up to 175 spectral bands.</p>
+        <figure class="paper-figure">
+          <img src="assets/pretraining.webp" alt="Global pretraining coverage with detailed maps of North America and Western Europe, aligned sensor observations, and dataset and sensor proportions." loading="lazy" decoding="async" width="2400" height="1097">
+          <figcaption><span>Pretraining sources include FLAIR-HUB, AI2-S2-NAIP, TS-S12, SEN12MS, and the EO-1 and GF-5B subsets of HyperGlobal-450K.</span><a href="Figures/dataset.png">Open full-size figure</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <h2 id="method-title">Method</h2>
+        <p class="section-intro">A sensor-adaptive tokenizer maps heterogeneous Earth observation data to a shared feature space while preserving acquisition times. EtaEarth learns spatial and temporal structure within each modality, then combines complementary information across modalities.</p>
+
+        <figure class="paper-figure architecture-figure">
+          <img src="assets/architecture.webp" alt="EtaEarth architecture showing the EO tokenizer, unimodal and multimodal latent prediction, and the spatial, temporal, spectral, and modality components of UniSTLP." loading="lazy" decoding="async" width="2400" height="1522">
+          <figcaption><span>EtaEarth architecture and pretraining objectives.</span><a href="Figures/EtaEarth.png">Open full-size figure</a></figcaption>
+        </figure>
+
+        <div class="tab-component method-tabs" data-tabs>
+          <div class="tab-strip" aria-label="Architecture stages">
+            <a id="tokenizer-tab" href="#tokenizer-panel">EO tokenizer</a>
+            <a id="encoding-tab" href="#encoding-panel">Hierarchical encoding</a>
+            <a id="prediction-tab" href="#prediction-panel">Latent prediction</a>
+          </div>
+
+          <div class="tab-panel method-panel illustrated-panel" id="tokenizer-panel">
+            <div class="tokenizer-intro">
+              <div class="method-copy">
+                <h3>Sensor-adaptive tokenization</h3>
+                <p>The EO tokenizer adapts patch size to spatial resolution, interpolates kernels by wavelength, and preserves the time dimension.</p>
+              </div>
+              <div class="sensors">
+                <div><img class="tile" src="assets/tile-aerial.webp" alt="Aerial view of the same road and buildings used in the paper's spatial prediction examples" width="240" height="240" loading="lazy"><span>Aerial</span></div>
+                <div><img class="tile" src="assets/tile-optical.webp" alt="Stack of multispectral Sentinel-2 acquisitions" width="240" height="240" loading="lazy"><span>Multispectral</span></div>
+                <div><img class="tile" src="assets/tile-sar.webp" alt="Stack of Sentinel-1 radar acquisitions" width="240" height="240" loading="lazy"><span>SAR</span></div>
+                <div><img class="tile" src="assets/tile-hyper.webp" alt="GF-5B hyperspectral cube with an RGB land-surface image on its front face" width="240" height="240" loading="lazy"><span>Hyperspectral</span></div>
+              </div>
+            </div>
+            <div class="method-figures tokenizer-figures">
+              <figure class="paper-figure">
+                <img src="assets/tokenizer-spatial.webp" alt="Spatial tokenizer examples using 16 by 16, 8 by 8, and 1 by 1 patches for observations at different ground sampling distances." width="521" height="266" loading="lazy" decoding="async">
+                <figcaption>Ground sampling distance determines the native patch size.</figcaption>
+              </figure>
+              <div class="paper-figure spectral-figure">
+                <figure>
+                  <img src="assets/tokenizer-spectral.webp" alt="Spectral adaptation and masking in the EO tokenizer." width="520" height="343" loading="lazy" decoding="async">
+                  <figcaption>During pretraining, spectral masking withholds a contiguous set of bands.</figcaption>
+                </figure>
+                <details class="projection-detail">
+                  <summary>Wavelength-aware projection</summary>
+                  <figure>
+                    <img src="assets/wavelength-aware-projection.webp" alt="Wavelength-indexed bank with 218 entries, comprising 212 optical and shortwave infrared, two thermal, and four SAR entries." width="1800" height="575" loading="lazy" decoding="async">
+                    <figcaption><span>The tokenizer interpolates between neighboring wavelength entries within each spectral domain.</span><a href="Figures/wavelength-aware-projection.png">Open full-size figure</a></figcaption>
+                  </figure>
+                </details>
+              </div>
+              <figure class="paper-figure">
+                <img src="assets/tokenizer-temporal.webp" alt="Three time-indexed token sequences, illustrated with different numbers of observations." width="523" height="157" loading="lazy" decoding="async">
+                <figcaption>Each acquisition retains its own token grid and timestamp.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="tab-panel method-panel illustrated-panel" id="encoding-panel">
+            <div class="method-copy">
+              <h3>Unimodal and multimodal encoding</h3>
+              <p>The Unimodal Encoder models spatial and temporal dependencies within each modality on its native patch grid. The Multi-modal Encoder integrates complementary information across modalities and returns both modality-specific temporal features and a fused spatial representation.</p>
+            </div>
+            <div class="method-figures encoding-figures">
+              <figure class="paper-figure">
+                <img src="assets/encoder-hierarchy.webp" alt="Layer-looped unimodal and multimodal encoders. The unimodal encoder injects temporal-delta features through gates." width="583" height="532" loading="lazy" decoding="async">
+                <figcaption>EtaEarth uses an Elastic-Depth Layer-Looped Transformer for both the Unimodal and Multi-modal Encoders.</figcaption>
+              </figure>
+              <figure class="paper-figure">
+                <img src="assets/encoder-fusion.webp" alt="Spatial alignment to an anchor modality followed by multimodal encoding and fusion with a learned query." width="1228" height="340" loading="lazy" decoding="async">
+                <figcaption>Unimodal features are aligned to the anchor modality’s patch grid. At each aligned position, the Multi-modal Encoder applies self-attention across modalities and acquisition times. A learned fusion query aggregates the resulting features into a unified spatial representation.</figcaption>
+              </figure>
+            </div>
+            <p class="prediction-source"><a href="#depth">Explore shared layers and residual modulation</a></p>
+          </div>
+
+          <div class="tab-panel method-panel prediction-panel" id="prediction-panel">
+            <div class="method-copy">
+              <h3>Unified spatiotemporal latent prediction</h3>
+              <p>In UniSTLP, the student uses the visible context to predict features for the withheld target. The momentum teacher supplies the latent targets for all four tasks.</p>
+            </div>
+            <div class="prediction-grid">
+              <article class="prediction-card">
+                <h4>Block Latent Prediction</h4>
+                <p>Use the surrounding area to predict features of a withheld rectangular block.</p>
+                <div class="prediction-pair">
+                  <figure><figcaption>Context</figcaption><img src="assets/prediction-block-context.webp" alt="Aerial image with a rectangular block masked out" width="155" height="155" loading="lazy" decoding="async"></figure>
+                  <figure><figcaption>Target</figcaption><img src="assets/prediction-block-target.webp" alt="The same aerial image showing only the withheld block" width="155" height="155" loading="lazy" decoding="async"></figure>
+                </div>
+              </article>
+              <article class="prediction-card">
+                <h4>Saliency-Guided Latent Prediction</h4>
+                <p>Use the visible scene to predict features at locations selected by structural saliency.</p>
+                <div class="prediction-pair">
+                  <figure><figcaption>Context</figcaption><img src="assets/prediction-saliency-context.webp" alt="Aerial context with an irregular mask over selected features" width="155" height="155" loading="lazy" decoding="async"></figure>
+                  <figure><figcaption>Target</figcaption><img src="assets/prediction-saliency-target.webp" alt="Visible buildings, roads, and other structures selected by the saliency mask" width="155" height="155" loading="lazy" decoding="async"></figure>
+                </div>
+              </article>
+              <article class="prediction-card">
+                <h4>Next-Region Latent Prediction</h4>
+                <p>Predict the next semantic region from preceding regions in saliency order.</p>
+                <div class="prediction-pair">
+                  <figure><figcaption>Context</figcaption><img src="assets/prediction-region-context.webp" alt="Aerial context with colored outlines around preceding semantic regions" width="155" height="155" loading="lazy" decoding="async"></figure>
+                  <figure><figcaption>Target</figcaption><img src="assets/prediction-region-target.webp" alt="The next semantic region outlined in yellow, with the rest of the scene masked" width="155" height="155" loading="lazy" decoding="async"></figure>
+                </div>
+              </article>
+              <article class="prediction-card">
+                <h4>Next-Sequence Latent Forecasting</h4>
+                <p>Use historical observations to forecast latent states at the same locations in future frames.</p>
+                <div class="prediction-pair sequence-pair">
+                  <figure><figcaption>Context · history</figcaption><img src="assets/prediction-sequence-context.webp" alt="Stack of masked historical observations outlined in green" width="155" height="203" loading="lazy" decoding="async"></figure>
+                  <figure><figcaption>Target · future</figcaption><img src="assets/prediction-sequence-target.webp" alt="Stack of masked future observations outlined in red" width="162" height="203" loading="lazy" decoding="async"></figure>
+                </div>
+              </article>
+            </div>
+            <p class="prediction-source"><a class="original" href="Figures/EtaEarth.png">Open the original UniSTLP diagram</a></p>
+          </div>
+        </div>
+
+        <section class="subsection" id="depth" aria-labelledby="depth-title">
+          <h3 id="depth-title">Elastic-depth layer-looped Transformer</h3>
+          <div class="depth-overview">
+            <dl class="depth-explanation">
+              <div>
+                <dt>Layer-looped</dt>
+                <dd>
+                  <p>Each encoder contains two ordered groups of independently parameterized layers.</p>
+                  <math class="loop-equation" display="block" aria-label="Group A, from A one through A S, repeated K times, followed by Group B, from B one through B S, repeated K times.">
+                    <mrow>
+                      <msup><mrow><mo>(</mo><msub><mi>A</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>A</mi><mi>S</mi></msub><mo>)</mo></mrow><mi>K</mi></msup>
+                      <mo>⟶</mo>
+                      <msup><mrow><mo>(</mo><msub><mi>B</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>B</mi><mi>S</mi></msub><mo>)</mo></mrow><mi>K</mi></msup>
+                    </mrow>
+                  </math>
+                  <p>With <var>S</var> layers per group and loop count <var>K</var>, each encoder executes 2<var>SK</var> layer applications using 2<var>S</var> distinct layers.</p>
+                  <!-- <p class="loop-models">The Base model uses <var>S</var> = 1, <var>D</var> = 768, and 12 attention heads. The Large model uses <var>S</var> = 2, <var>D</var> = 1024, and 16 heads.</p> -->
+                </dd>
+              </div>
+              <div><dt>Loop-conditioned Residual Modulator (LRM)</dt><dd>LRM uses the layer index, loop count, and current step to scale the attention and feed-forward residuals separately. The baseline scales as 1/<var>K</var> to moderate the accumulation of residual updates.</dd></div>
+            </dl>
+            <figure class="paper-figure">
+              <img src="assets/encoder-detail.webp" alt="Layer-looped encoder showing Group A and Group B, the Temporal-Delta Encoder, and LRM scaling the attention and feed-forward residuals according to the loop condition." width="1479" height="800" loading="lazy" decoding="async">
+              <figcaption><span>Elastic-Depth Layer-Looped Transformer applied to the Unimodal Encoder, with LRM, Step Adapters, and the Temporal-Delta Encoder.</span><a href="Figures/encoder.png">Open full-size figure</a></figcaption>
+            </figure>
+          </div>
+          <div class="depth-training">
+            <h4>Elastic-depth training and inference</h4>
+            <ol class="depth-flow">
+              <li>
+                <h5>Pretraining warm-up</h5>
+                <p class="depth-setting"><var>K<sub>student</sub></var> = 3</p>
+                <p>The student uses three loop steps for the first 15% of pretraining.</p>
+              </li>
+              <li>
+                <h5>Elastic pretraining</h5>
+                <p class="depth-setting"><var>K<sub>student</sub></var> ∈ {1, 2, 3}</p>
+                <p>At each optimization step, the student samples one loop count for both encoders with probabilities of 25%, 25%, and 50%.</p>
+              </li>
+              <li>
+                <h5>Downstream training and inference</h5>
+                <p class="depth-setting"><var>K<sub>train</sub></var> → <var>K<sub>infer</sub></var></p>
+                <p>For example, train at three loops and infer at five using the same backbone parameters.</p>
+              </li>
+            </ol>
+            <p class="teacher-depth">The momentum teacher uses <var>K</var> = 3 throughout pretraining.</p>
+          </div>
+          <div class="depth-console">
+            <div class="console-controls">
+              <p><strong>EtaEarth-Base</strong> · one layer per group in each encoder</p>
+              <output id="loop-readout" for="loop-range">K = 3</output>
+            </div>
+            <label for="loop-range">Loops per group</label>
+            <input id="loop-range" type="range" min="1" max="9" value="3" step="1">
+            <div class="range-labels" aria-hidden="true"><span>1</span><span>9</span></div>
+            <div class="loop-schema" id="loop-schema" aria-hidden="true">
+              <div><span>Group A</span><div id="group-a" class="loop-cells"><i>A</i><i>A</i><i>A</i></div></div>
+              <div><span>Group B</span><div id="group-b" class="loop-cells group-b"><i>B</i><i>B</i><i>B</i></div></div>
+            </div>
+            <div class="loop-controls">
+              <button id="animate-loops" type="button" aria-controls="loop-schema" hidden>Play layer reuse</button>
+              <p id="loop-step">Group A runs first, followed by Group B.</p>
+            </div>
+            <div class="console-metrics" id="depth-summary" aria-live="polite">
+              <div><strong id="layer-depth">12</strong><span>layer applications across both encoders</span></div>
+              <div><strong>4</strong><span>independent Transformer layers across both encoders</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- <details class="figure-details method-video" id="film">
+          <summary>Watch the 75-second method video</summary>
+          <div class="film-frame">
+            <video id="method-video" controls playsinline preload="none" poster="assets/method-poster.webp" width="1280" height="720" aria-label="EtaEarth animated method explainer" aria-describedby="film-description">
+              <source src="assets/etaearth-method.mp4" type="video/mp4">
+              <track kind="captions" src="assets/method-captions.vtt" srclang="en" label="English">
+              <a href="assets/etaearth-method.mp4" download>Download the method film</a>
+            </video>
+            <button class="film-play" type="button" id="film-play" aria-label="Play the EtaEarth method film" aria-controls="method-video" hidden><span class="play" aria-hidden="true"></span></button>
+          </div>
+          <div class="film-meta" id="film-description"><span>English on-screen text</span><a href="assets/etaearth-method.mp4" download>Download MP4</a></div>
+          <details class="figure-details transcript">
+            <summary>Read the film transcript</summary>
+            <ol>
+              <li>Different sensors observe the same Earth at different spatial scales, wavelengths, and times.</li>
+              <li>The tokenizer adapts patch size to ground sampling distance and preserves acquisition times. It interpolates kernels from a bank indexed by preset wavelengths.</li>
+              <li>The Unimodal Encoder models each sensor on its native grid. Spatial alignment precedes cross-modal interaction and fusion.</li>
+              <li>Each encoder repeats all applications of Group A before Group B. Increasing the loop count increases effective depth while reusing the same layer parameters.</li>
+              <li>LRM conditions separate attention and feed-forward residual scales on layer index, total loop count, and current loop step.</li>
+              <li>After warm-up, the student samples one, two, or three steps while the teacher uses three. Downstream training and inference can select different loop counts.</li>
+              <li>UniSTLP predicts structured spatial targets and forecasts future states in latent space from historical context. A momentum teacher supplies the targets.</li>
+            </ol>
+          </details>
+        </details> -->
+
+        <section class="subsection" id="model-configurations" aria-labelledby="model-configurations-title">
+          <h3 id="model-configurations-title">Model configurations</h3>
+          <div class="model-table-frame">
+            <table class="model-table" aria-labelledby="model-configurations-title">
+              <thead>
+                <tr><th scope="col">Setting</th><th scope="col">Base</th><th scope="col">Large</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Embedding dimension <var>D</var></th><td>768</td><td>1024</td></tr>
+                <tr><th scope="row">Attention heads</th><td>12</td><td>16</td></tr>
+                <tr><th scope="row">Layers per looped group <var>S</var></th><td>1</td><td>2</td></tr>
+                <tr><th scope="row">Independent layers per encoder</th><td>2</td><td>4</td></tr>
+                <tr><th scope="row">Effective layers per encoder at <var>K</var> = 1, 2, 3</th><td>2, 4, 6</td><td>4, 8, 12</td></tr>
+                <tr><th scope="row">Backbone parameters (M)</th><td>46.47</td><td>128.36</td></tr>
+                <tr><th scope="row">Predictor dimension <var>D</var><sub>p</sub></th><td>384</td><td>384</td></tr>
+                <tr><th scope="row">Predictor layers (unimodal / multimodal)</th><td>3/4</td><td>3/4</td></tr>
+                <tr><th scope="row">Step Adapter rank <var>R</var></th><td>8</td><td>8</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <h2 id="results-title">Downstream results</h2>
+        <p class="section-intro">The evaluation covers scene classification, land-cover and agricultural mapping, environmental and disaster monitoring, multi-temporal and multimodal analysis, pixel-level regression, unseen-sensor transfer, and cross-domain generalization.</p>
+        <ul class="findings">
+          <li><strong>GEO-Bench scene classification.</strong> EtaEarth-Base achieves a mean mF1 of 73.9% at both one and three training loops.</li>
+          <li><strong>PASTIS crop mapping.</strong> Adding Sentinel-1 to Sentinel-2 improves mIoU by 2.9 percentage points at both Base depths.</li>
+          <li><strong>Unseen EnMAP sensor.</strong> Adapting the tokenizer and decoder raises the mean over seven tasks from 50.6% to 55.2%.</li>
+        </ul>
+
+        <div class="tab-component result-gallery" data-tabs>
+          <h3>Qualitative comparisons</h3>
+          <div class="tab-strip" aria-label="Qualitative datasets">
+            <a id="chesapeake-tab" href="#chesapeake-panel">Land-cover mapping</a>
+            <a id="pastis-tab" href="#pastis-panel">Crop mapping</a>
+            <a id="mados-tab" href="#mados-panel">Marine monitoring</a>
+            <a id="spacenet-tab" href="#spacenet-panel">Building change</a>
+            <a id="biomass-tab" href="#biomass-panel">Biomass estimation</a>
+            <a id="cross-domain-tab" href="#cross-domain-panel">Cross-domain generalization</a>
+          </div>
+          <div class="tab-panel" id="chesapeake-panel">
+            <figure class="paper-figure">
+              <img src="assets/chesapeake.webp" alt="Chesapeake land-cover predictions from aerial imagery, with highlighted vegetation boundaries and roads." loading="lazy" decoding="async" width="2000" height="614">
+              <figcaption><span><strong>m-Chesapeake.</strong> Aerial imagery supports land-cover mapping with more coherent vegetation regions and better preservation of narrow roads in the highlighted examples.</span><a class="original" href="Figures/chesapeake_vis.png">Open full-size figure</a></figcaption>
+            </figure>
+          </div>
+          <div class="tab-panel" id="pastis-panel">
+            <figure class="paper-figure">
+              <img src="assets/pastis.webp" alt="PASTIS crop segmentation predictions and reference maps, with regional crops highlighted." loading="lazy" decoding="async" width="2000" height="782">
+              <figcaption><span><strong>PASTIS.</strong> Optical and SAR data help delineate neighboring parcels and improve crop assignments.</span><a class="original" href="Figures/pastis_vis.png">Open full-size figure</a></figcaption>
+            </figure>
+          </div>
+          <div class="tab-panel" id="mados-panel">
+            <figure class="paper-figure">
+              <img src="assets/mados.webp" alt="MADOS marine semantic segmentation predictions compared with reference labels." loading="lazy" decoding="async" width="2000" height="696">
+              <figcaption><span><strong>MADOS.</strong> Highlighted examples show finer delineation of thin structures and small marine targets.</span><a class="original" href="Figures/mados_vis.png">Open full-size figure</a></figcaption>
+            </figure>
+          </div>
+          <div class="tab-panel" id="spacenet-panel">
+            <figure class="paper-figure">
+              <img src="assets/spacenet7.webp" alt="SpaceNet 7 building change detection predictions compared with reference building footprints." loading="lazy" decoding="async" width="2000" height="605">
+              <figcaption><span><strong>SpaceNet 7.</strong> Bi-temporal imagery reveals more complete changed-building footprints in the highlighted examples.</span><a class="original" href="Figures/spacenet7cd_vis.png">Open full-size figure</a></figcaption>
+            </figure>
+          </div>
+          <div class="tab-panel" id="biomass-panel">
+            <figure class="paper-figure">
+              <img src="assets/biomass.webp" alt="Biomass-S3 maps from 300-meter Sentinel-3 imagery compared with 100-meter reference maps, with predicted versus reference density plots." loading="lazy" decoding="async" width="2000" height="827">
+              <figcaption><span><strong>Biomass-S3.</strong> Biomass maps estimated from unseen Sentinel-3 OLCI imagery, with density plots comparing predictions and reference values.</span><a class="original" href="Figures/biomass_vis.png">Open full-size figure</a></figcaption>
+            </figure>
+          </div>
+          <div class="tab-panel" id="cross-domain-panel">
+            <figure class="paper-figure">
+              <img src="assets/cross-domain.webp" alt="DFC2020 land-cover segmentation comparisons in-domain and under seasonal shifts in Germany, Russia, and India." loading="lazy" decoding="async" width="2000" height="1109">
+              <figcaption><span><strong>DFC2020.</strong> Land-cover maps compare in-domain predictions with transfer across seasons using Sentinel-2 observations.</span><a class="original" href="Figures/dfc2020_vis.png">Open full-size figure</a></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="tab-component result-gallery" id="mask-visualizations" data-tabs>
+          <h3>Pretraining mask visualizations</h3>
+          <p>The figures show teacher features, structural saliency maps, and semantic regions alongside Saliency-Guided Masking and Next-Region or Next-Sequence examples. Green marks the context and red marks the prediction target.</p>
+          <div class="tab-strip" aria-label="Mask visualization datasets">
+            <a id="mask-ai2-s2-naip-tab" href="#mask-ai2-s2-naip-panel">AI2-S2-NAIP</a>
+            <a id="mask-sen12ms-tab" href="#mask-sen12ms-panel">SEN12MS</a>
+            <a id="mask-hyperglobal-450k-tab" href="#mask-hyperglobal-450k-panel">HyperGlobal-450K</a>
+          </div>
+          <div class="tab-panel" id="mask-ai2-s2-naip-panel">
+            <figure class="paper-figure">
+              <img src="assets/masks-ai2-s2-naip.webp" alt="AI2-S2-NAIP saliency-guided masks and spatial or temporal prediction targets across four sensor streams." loading="lazy" decoding="async" width="2200" height="996">
+              <figcaption><span>Next-Region masks are shown for NAIP aerial imagery, and Next-Sequence masks are shown for Sentinel-2, Sentinel-1, and Landsat 8 time series.</span><a class="original" href="Figures/masks-ai2-s2-naip.png">Open full-size figure</a></figcaption>
+            </figure>
+          </div>
+          <div class="tab-panel" id="mask-sen12ms-panel">
+            <figure class="paper-figure">
+              <img src="assets/masks-sen12ms.webp" alt="SEN12MS saliency-guided masks and Next-Region targets for paired multispectral and SAR observations." loading="lazy" decoding="async" width="2200" height="561">
+              <figcaption><span>Saliency-guided and Next-Region masks on paired Sentinel-2 multispectral and Sentinel-1 SAR observations at 10 m resolution.</span><a class="original" href="Figures/masks-sen12ms.png">Open full-size figure</a></figcaption>
+            </figure>
+          </div>
+          <div class="tab-panel" id="mask-hyperglobal-450k-panel">
+            <figure class="paper-figure">
+              <img src="assets/masks-hyperglobal-450k.webp" alt="HyperGlobal-450K saliency-guided masks and Next-Region targets for EO-1 and GF-5 hyperspectral observations." loading="lazy" decoding="async" width="2200" height="560">
+              <figcaption><span>Saliency-guided and Next-Region masks on EO-1 and GF-5 hyperspectral imagery at 30 m resolution.</span><a class="original" href="Figures/masks-hyperglobal-450k.png">Open full-size figure</a></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <section class="subsection" aria-labelledby="efficiency-title">
+          <h3 id="efficiency-title">Parameter efficiency and elastic depth</h3>
+          <p>The layer-looped backbone uses <strong>54.9% fewer parameters</strong> than the layer-stacked architecture (46.47M versus 103.03M) and yields higher downstream scores in the architecture comparison.</p>
+          <details class="figure-details">
+            <summary>Parameter Efficiency across Foundation Models</summary>
+            <p class="experiment-description">Across 30 evaluation settings, the vertical index summarizes task-wise scores relative to the best competing result using a geometric mean, with 100 as the reference. The horizontal axis summarizes task-normalized backbone FLOPs, and bubble area represents the mean deployed backbone parameter count. With 46.1M parameters on average, EtaEarth-Base reaches a performance index of 103.4 at three loops and 101.9 at one loop.</p>
+            <figure class="paper-figure">
+              <img src="assets/efficiency.webp" alt="Relative performance and computational cost across foundation models, with bubble size representing backbone parameter count." loading="lazy" decoding="async" width="1900" height="1153">
+              <figcaption><span>Backbone costs exclude pretraining predictors, EMA copies, and downstream decoders.</span><a class="original" href="Figures/efficiency_relative_bubbles_all30.png">Open full-size figure</a></figcaption>
+            </figure>
+          </details>
+          <details class="figure-details">
+            <summary>Downstream Training-Depth Flexibility</summary>
+            <p class="experiment-description">EtaEarth-Base is adapted across eight downstream settings using one or three loops for both training and inference. The encoders stay frozen while the tokenizer and decoder are fine-tuned. Reducing depth lowers performance by 0.2 points in both PASTIS settings and by 1.0 point on CDL.</p>
+            <figure class="paper-figure">
+              <img src="assets/depth-transfer.webp" alt="Shallow and full-depth downstream adaptation results for EtaEarth and comparison models." loading="lazy" decoding="async" width="1900" height="1153">
+              <figcaption><span>Shallow Transformer baselines use their first four layers. The lower bars show the difference between shallow and full depth.</span><a class="original" href="Figures/depth_transfer.png">Open full-size figure</a></figcaption>
+            </figure>
+          </details>
+          <details class="figure-details">
+            <summary>Downstream Inference-Depth Extrapolation</summary>
+            <p class="experiment-description">EtaEarth-Base is trained at three loops and evaluated at 1, 2, 3, 5, 7, and 9 loops using the same trained parameters. Several tasks gain beyond the training depth. For seven settings, gains over one inference loop are normalized by each task’s largest observed gain. The mean normalized gain peaks at seven loops.</p>
+            <figure class="paper-figure">
+              <img src="assets/inference-depth.webp" alt="Inference depth experiment showing additional score gains on several tasks beyond the training loop count of three." loading="lazy" decoding="async" width="2400" height="1134">
+              <figcaption><span>The dashed line marks the training depth, and the star marks the highest mean gain.</span><a class="original" href="Figures/etaearth_inference_depth_gain.png">Open full-size figure</a></figcaption>
+            </figure>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><a href="https://jcqrs.hku.hk/news-archive">Jockey Club STEM Laboratory of Quantitative Remote Sensing</a></p>
+      <div class="footer-actions">
+        <img id="page-view-count" alt="Total page views" height="20" referrerpolicy="no-referrer" hidden>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <dialog class="figure-viewer" id="figure-viewer" aria-labelledby="figure-viewer-title">
+    <div class="figure-viewer-bar">
+      <h2 id="figure-viewer-title">Full-size figure</h2>
+      <div class="figure-viewer-actions">
+        <a id="figure-viewer-original" target="_blank" rel="noopener">Open original in new tab</a>
+        <form method="dialog"><button type="submit" autofocus>Close</button></form>
+      </div>
+    </div>
+    <div class="figure-viewer-content" id="figure-viewer-content"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00.000 --> 00:05.000
+One Earth, observed at different scales, wavelengths, and times.
+
+00:05.000 --> 00:13.000
+Adapt patch sizes and spectral kernels while preserving acquisition times.
+
+00:13.000 --> 00:18.000
+Interpolate neighboring kernels within the same spectral domain.
+
+00:18.000 --> 00:28.000
+Model each modality on its native grid, then align and fuse across modalities.
+
+00:28.000 --> 00:36.000
+Complete all repeats of Group A, then repeat Group B using its own shared weights.
+
+00:36.000 --> 00:44.000
+The layer index, loop count, and current step condition separate residual scales.
+
+00:44.000 --> 00:54.000
+Pretrain at multiple depths, then choose loop counts for downstream training and inference.
+
+00:54.000 --> 01:02.000
+A student predicts withheld spatial features. A momentum teacher supplies latent targets.
+
+01:02.000 --> 01:10.000
+Use historical observations to predict future latent states at queried times and locations.
+
+01:10.000 --> 01:15.000
+Multisensor observations, shared layers, and unified spatiotemporal latent prediction.
+
