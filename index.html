@@ -114,7 +114,7 @@
         <p class="section-intro">A sensor-adaptive tokenizer maps heterogeneous Earth observation data to a shared feature space while preserving acquisition times. EtaEarth learns spatial and temporal structure within each modality, then combines complementary information across modalities.</p>
 
         <figure class="paper-figure architecture-figure">
-          <img src="assets/architecture.webp" alt="EtaEarth architecture showing the EO tokenizer, unimodal and multimodal latent prediction, and the spatial, temporal, spectral, and modality components of UniSTLP." loading="lazy" decoding="async" width="2400" height="1522">
+          <img src="assets/architecture.webp" alt="EtaEarth architecture showing the EO tokenizer, unimodal and multimodal latent prediction, and the spatial, temporal, spectral, and modality components of UniSTLP." loading="lazy" decoding="async" width="2400" height="1513">
           <figcaption><span>EtaEarth architecture and pretraining objectives.</span><a href="Figures/EtaEarth.png">Open full-size figure</a></figcaption>
         </figure>
 
@@ -432,14 +432,6 @@
         <section class="subsection" aria-labelledby="efficiency-title">
           <h3 id="efficiency-title">Parameter efficiency and elastic depth</h3>
           <p>The layer-looped backbone uses <strong>54.9% fewer parameters</strong> than the layer-stacked architecture (46.47M versus 103.03M) and yields higher downstream scores in the architecture comparison.</p>
-          <details class="figure-details">
-            <summary>Parameter Efficiency across Foundation Models</summary>
-            <p class="experiment-description">Across 30 evaluation settings, the vertical index summarizes task-wise scores relative to the best competing result using a geometric mean, with 100 as the reference. The horizontal axis summarizes task-normalized backbone FLOPs, and bubble area represents the mean deployed backbone parameter count. With 46.1M parameters on average, EtaEarth-Base reaches a performance index of 103.4 at three loops and 101.9 at one loop.</p>
-            <figure class="paper-figure">
-              <img src="assets/efficiency.webp" alt="Relative performance and computational cost across foundation models, with bubble size representing backbone parameter count." loading="lazy" decoding="async" width="1900" height="1153">
-              <figcaption><span>Backbone costs exclude pretraining predictors, EMA copies, and downstream decoders.</span><a class="original" href="Figures/efficiency_relative_bubbles_all30.png">Open full-size figure</a></figcaption>
-            </figure>
-          </details>
           <details class="figure-details">
             <summary>Downstream Training-Depth Flexibility</summary>
             <p class="experiment-description">EtaEarth-Base is adapted across eight downstream settings using one or three loops for both training and inference. The encoders stay frozen while the tokenizer and decoder are fine-tuned. Reducing depth lowers performance by 0.2 points in both PASTIS settings and by 1.0 point on CDL.</p>
